@@ -1,0 +1,118 @@
+{
+  "metadata": {
+    "source": "Hermes Agent",
+    "title": "Hermes Agent: Self-Improving AI Agent",
+    "author": "NousResearch",
+    "github": "https://github.com/NousResearch/hermes-agent",
+    "website": "https://hermes-agent.nousresearch.com",
+    "generated": "2026-04-09"
+  },
+  "nodes": [
+    {"id": "hermes_agent", "name": "Hermes Agent", "type": "system", "degree": 18},
+    {"id": "hermes_cli", "name": "hermes_cli", "type": "module", "degree": 12},
+    {"id": "agent_core", "name": "agent/", "type": "module", "degree": 14},
+    {"id": "gateway", "name": "gateway/", "type": "module", "degree": 10},
+    {"id": "tools", "name": "tools/", "type": "module", "degree": 8},
+    {"id": "skills", "name": "skills/", "type": "module", "degree": 6},
+    {"id": "memory_manager", "name": "MemoryManager", "type": "class", "degree": 8},
+    {"id": "context_compressor", "name": "ContextCompressor", "type": "class", "degree": 6},
+    {"id": "skill_utils", "name": "SkillUtils", "type": "class", "degree": 5},
+    {"id": "credential_pool", "name": "CredentialPool", "type": "class", "degree": 5},
+    {"id": "prompt_builder", "name": "PromptBuilder", "type": "class", "degree": 6},
+    {"id": "auxiliary_client", "name": "AuxiliaryClient", "type": "class", "degree": 5},
+    {"id": "telegram", "name": "TelegramAdapter", "type": "platform", "degree": 4},
+    {"id": "discord", "name": "DiscordAdapter", "type": "platform", "degree": 4},
+    {"id": "slack", "name": "SlackAdapter", "type": "platform", "degree": 4},
+    {"id": "whatsapp", "name": "WhatsAppAdapter", "type": "platform", "degree": 4},
+    {"id": "signal", "name": "SignalAdapter", "type": "platform", "degree": 4},
+    {"id": "feishu", "name": "FeishuAdapter", "type": "platform", "degree": 4},
+    {"id": "dingtalk", "name": "DingTalkAdapter", "type": "platform", "degree": 3},
+    {"id": "wecom", "name": "WeComAdapter", "type": "platform", "degree": 3},
+    {"id": "telegram_network", "name": "TelegramNetworkAdapter", "type": "platform", "degree": 3},
+    {"id": "gateway_run", "name": "GatewayRunner", "type": "class", "degree": 6},
+    {"id": "session", "name": "SessionManager", "type": "class", "degree": 5},
+    {"id": "cron_scheduler", "name": "CronScheduler", "type": "class", "degree": 4},
+    {"id": "self_improvement", "name": "Self-Improvement Loop", "type": "feature", "degree": 6},
+    {"id": "skill_auto_create", "name": "Skill Auto-Creation", "type": "feature", "degree": 4},
+    {"id": "multi_model", "name": "Multi-Model Support", "type": "feature", "degree": 5},
+    {"id": "openrouter", "name": "OpenRouter Integration", "type": "provider", "degree": 4},
+    {"id": "nous_portal", "name": "Nous Portal", "type": "provider", "degree": 4},
+    {"id": "custom_endpoint", "name": "Custom Endpoint", "type": "provider", "degree": 3},
+    {"id": "bash_tool", "name": "BashTool", "type": "tool", "degree": 4},
+    {"id": "read_tool", "name": "ReadTool", "type": "tool", "degree": 4},
+    {"id": "write_tool", "name": "WriteTool", "type": "tool", "degree": 4},
+    {"id": "web_tool", "name": "WebTool", "type": "tool", "degree": 3},
+    {"id": "tavily", "name": "TavilySearch", "type": "tool", "degree": 2}
+  ],
+  "edges": [
+    {"source": "hermes_agent", "target": "hermes_cli", "relation": "provides"},
+    {"source": "hermes_agent", "target": "agent_core", "relation": "contains"},
+    {"source": "hermes_agent", "target": "gateway", "relation": "contains"},
+    {"source": "hermes_agent", "target": "tools", "relation": "contains"},
+    {"source": "hermes_agent", "target": "skills", "relation": "contains"},
+    {"source": "hermes_agent", "target": "self_improvement", "relation": "enables"},
+    {"source": "hermes_agent", "target": "multi_model", "relation": "supports"},
+    {"source": "agent_core", "target": "memory_manager", "relation": "uses"},
+    {"source": "agent_core", "target": "context_compressor", "relation": "uses"},
+    {"source": "agent_core", "target": "skill_utils", "relation": "uses"},
+    {"source": "agent_core", "target": "credential_pool", "relation": "uses"},
+    {"source": "agent_core", "target": "prompt_builder", "relation": "uses"},
+    {"source": "agent_core", "target": "auxiliary_client", "relation": "uses"},
+    {"source": "gateway", "target": "gateway_run", "relation": "provides"},
+    {"source": "gateway", "target": "session", "relation": "manages"},
+    {"source": "gateway", "target": "cron_scheduler", "relation": "includes"},
+    {"source": "gateway_run", "target": "telegram", "relation": "connects"},
+    {"source": "gateway_run", "target": "discord", "relation": "connects"},
+    {"source": "gateway_run", "target": "slack", "relation": "connects"},
+    {"source": "gateway_run", "target": "whatsapp", "relation": "connects"},
+    {"source": "gateway_run", "target": "signal", "relation": "connects"},
+    {"source": "gateway_run", "target": "feishu", "relation": "connects"},
+    {"source": "gateway_run", "target": "dingtalk", "relation": "connects"},
+    {"source": "gateway_run", "target": "wecom", "relation": "connects"},
+    {"source": "self_improvement", "target": "skill_auto_create", "relation": "triggers"},
+    {"source": "self_improvement", "target": "memory_manager", "relation": "updates"},
+    {"source": "multi_model", "target": "openrouter", "relation": "via"},
+    {"source": "multi_model", "target": "nous_portal", "relation": "via"},
+    {"source": "multi_model", "target": "custom_endpoint", "relation": "via"},
+    {"source": "tools", "target": "bash_tool", "relation": "includes"},
+    {"source": "tools", "target": "read_tool", "relation": "includes"},
+    {"source": "tools", "target": "write_tool", "relation": "includes"},
+    {"source": "tools", "target": "web_tool", "relation": "includes"},
+    {"source": "web_tool", "target": "tavily", "relation": "uses"},
+    {"source": "skills", "target": "skill_utils", "relation": "managed_by"},
+    {"source": "skill_auto_create", "target": "skills", "relation": "creates"},
+    {"source": "context_compressor", "target": "memory_manager", "relation": "feeds"}
+  ],
+  "communities": [
+    {
+      "name": "Core Architecture",
+      "nodes": ["hermes_agent", "hermes_cli", "agent_core", "self_improvement", "multi_model"],
+      "description": "核心架构：CLI、Agent 核心、自我改进循环"
+    },
+    {
+      "name": "Agent Components",
+      "nodes": ["memory_manager", "context_compressor", "skill_utils", "credential_pool", "prompt_builder", "auxiliary_client"],
+      "description": "Agent 组件：记忆、压缩、技能、凭证、提示构建"
+    },
+    {
+      "name": "Messaging Gateway",
+      "nodes": ["gateway", "gateway_run", "session", "cron_scheduler"],
+      "description": "消息网关：Gateway 运行器、会话管理、定时任务"
+    },
+    {
+      "name": "Message Platforms",
+      "nodes": ["telegram", "discord", "slack", "whatsapp", "signal", "feishu", "dingtalk", "wecom", "telegram_network"],
+      "description": "消息平台：13+ 平台适配器"
+    },
+    {
+      "name": "Model Providers",
+      "nodes": ["openrouter", "nous_portal", "custom_endpoint", "multi_model"],
+      "description": "模型提供者：OpenRouter、Nous Portal、自定义端点"
+    },
+    {
+      "name": "Tool System",
+      "nodes": ["tools", "bash_tool", "read_tool", "write_tool", "web_tool", "tavily"],
+      "description": "工具系统：Bash、读写、Web 搜索"
+    }
+  ]
+}
